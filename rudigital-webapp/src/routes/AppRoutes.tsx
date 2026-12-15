@@ -3,8 +3,13 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import StudentLayout from '../layouts/StudentLayout'
 import EmployeeLayout from '../layouts/EmployeeLayout'
+
 import StudentLogin from '../pages/aluno/login/StudentLogin'
 import ProtectedRoute from '../components/auth/ProtectedRoute'
+
+import Students from '../pages/funcionario/alunos/Students'
+import EmployeeDashboard from '../pages/funcionario/inicio/EmployeeDashboard'
+import EmployeeLogin from '../pages/funcionario/login/EmployeeLogin'
 
 function AppRoutes() {
   return (
@@ -34,16 +39,27 @@ function AppRoutes() {
           </Route>
         </Route>
 
-        {/* Área do funcionário - mantida como estava */}
-        <Route path="/funcionario/login" element={<h1>Login do funcionário</h1>} />
+        {/* Login do funcionário */}
+        <Route path="/funcionario/login" element={<EmployeeLogin />} />
 
-        <Route path="/funcionario" element={<EmployeeLayout />}>
-          <Route path="inicio" element={<h1>Painel do funcionário</h1>} />
-          <Route path="alunos" element={<h1>Cadastro de alunos</h1>} />
-          <Route path="pratos" element={<h1>Cadastro de pratos</h1>} />
-          <Route path="cardapio" element={<h1>Montar cardápio</h1>} />
-          <Route path="entrada" element={<h1>Registrar entrada</h1>} />
-          <Route path="relatorios" element={<h1>Relatórios de consumo</h1>} />
+        {/* Área do funcionário */}
+        <Route
+          path="/funcionario"
+          element={
+            <ProtectedRoute
+              loginPath="/funcionario/login"
+              allowedRoles={['EMPLOYEE']}
+            />
+          }
+        >
+          <Route element={<EmployeeLayout />}>
+            <Route path="inicio" element={<EmployeeDashboard />} />
+            <Route path="alunos" element={<Students />} />
+            <Route path="pratos" element={<h1>Cadastro de pratos</h1>} />
+            <Route path="cardapio" element={<h1>Montar cardápio</h1>} />
+            <Route path="entrada" element={<h1>Registrar entrada</h1>} />
+            <Route path="relatorios" element={<h1>Relatórios de consumo</h1>} />
+          </Route>
         </Route>
 
         {/* Página não encontrada */}
