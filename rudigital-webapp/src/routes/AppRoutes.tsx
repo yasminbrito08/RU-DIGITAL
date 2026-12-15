@@ -1,6 +1,10 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import StudentLayout from '../layouts/StudentLayout'
 import EmployeeLayout from '../layouts/EmployeeLayout'
+import StudentLogin from '../pages/aluno/login/StudentLogin'
+import ProtectedRoute from '../components/auth/ProtectedRoute'
 
 function AppRoutes() {
   return (
@@ -8,20 +12,31 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<h1>RU Digital</h1>} />
 
-        {/* Rotas de login */}
-        <Route path="/aluno/login" element={<h1>Login do estudante</h1>} />
-        <Route path="/funcionario/login" element={<h1>Login do funcionário</h1>} />
+        {/* Login do estudante */}
+        <Route path="/aluno/login" element={<StudentLogin />} />
 
-        {/* Área do estudante */}
-        <Route path="/aluno" element={<StudentLayout />}>
-          <Route path="inicio" element={<h1>Início do estudante</h1>} />
-          <Route path="cardapio" element={<h1>Cardápio do dia</h1>} />
-          <Route path="confirmar" element={<h1>Confirmar refeição</h1>} />
-          <Route path="confirmacoes" element={<h1>Minhas confirmações</h1>} />
-          <Route path="historico" element={<h1>Histórico de refeições</h1>} />
+        {/* Área protegida do estudante */}
+        <Route
+          path="/aluno"
+          element={
+            <ProtectedRoute
+              loginPath="/aluno/login"
+              allowedRoles={['STUDENT']}
+            />
+          }
+        >
+          <Route element={<StudentLayout />}>
+            <Route path="inicio" element={<h1>Início do estudante</h1>} />
+            <Route path="cardapio" element={<h1>Cardápio do dia</h1>} />
+            <Route path="confirmar" element={<h1>Confirmar refeição</h1>} />
+            <Route path="confirmacoes" element={<h1>Minhas confirmações</h1>} />
+            <Route path="historico" element={<h1>Histórico de refeições</h1>} />
+          </Route>
         </Route>
 
-        {/* Área do funcionário */}
+        {/* Área do funcionário - mantida como estava */}
+        <Route path="/funcionario/login" element={<h1>Login do funcionário</h1>} />
+
         <Route path="/funcionario" element={<EmployeeLayout />}>
           <Route path="inicio" element={<h1>Painel do funcionário</h1>} />
           <Route path="alunos" element={<h1>Cadastro de alunos</h1>} />
