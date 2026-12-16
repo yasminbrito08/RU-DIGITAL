@@ -15,11 +15,14 @@ import Students from '../pages/funcionario/alunos/Students'
 import EmployeeDashboard from '../pages/funcionario/inicio/EmployeeDashboard'
 import EmployeeLogin from '../pages/funcionario/login/EmployeeLogin'
 
+import MealEntry from '../pages/funcionario/entrada/MealEntry'
+import Home from '../pages/home/Home'
+
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<h1>RU Digital</h1>} />
+        <Route path="/" element={<Home />} />
 
         {/* Login do estudante */}
         <Route path="/aluno/login" element={<StudentLogin />} />
@@ -61,7 +64,7 @@ function AppRoutes() {
             <Route path="alunos" element={<Students />} />
             <Route path="pratos" element={<h1>Cadastro de pratos</h1>} />
             <Route path="cardapio" element={<h1>Montar cardápio</h1>} />
-            <Route path="entrada" element={<h1>Registrar entrada</h1>} />
+            <Route path="entrada" element={<MealEntry />} />
             <Route path="relatorios" element={<h1>Relatórios de consumo</h1>} />
           </Route>
         </Route>
