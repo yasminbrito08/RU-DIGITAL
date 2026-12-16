@@ -1,10 +1,14 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import StudentLayout from '../layouts/StudentLayout'
 import EmployeeLayout from '../layouts/EmployeeLayout'
 
 import StudentLogin from '../pages/aluno/login/StudentLogin'
+import StudentDashboard from '../pages/aluno/inicio/StudentDashboard'
+import StudentMenu from '../pages/aluno/cardapio/StudentMenu'
+import MealConfirmation from '../pages/aluno/confirmar/MealConfirmation'
+import MealHistory from '../pages/aluno/historico/MealHistory'
+
 import ProtectedRoute from '../components/auth/ProtectedRoute'
 
 import Students from '../pages/funcionario/alunos/Students'
@@ -31,18 +35,18 @@ function AppRoutes() {
           }
         >
           <Route element={<StudentLayout />}>
-            <Route path="inicio" element={<h1>Início do estudante</h1>} />
-            <Route path="cardapio" element={<h1>Cardápio do dia</h1>} />
-            <Route path="confirmar" element={<h1>Confirmar refeição</h1>} />
-            <Route path="confirmacoes" element={<h1>Minhas confirmações</h1>} />
-            <Route path="historico" element={<h1>Histórico de refeições</h1>} />
+            <Route path="inicio" element={<StudentDashboard />} />
+            <Route path="cardapio" element={<StudentMenu />} />
+            <Route path="confirmar" element={<MealConfirmation />} />
+            <Route path="confirmacoes" element={<MealHistory />} />
+            <Route path="historico" element={<MealHistory />} />
           </Route>
         </Route>
 
         {/* Login do funcionário */}
         <Route path="/funcionario/login" element={<EmployeeLogin />} />
 
-        {/* Área do funcionário */}
+        {/* Área protegida do funcionário */}
         <Route
           path="/funcionario"
           element={
