@@ -6,8 +6,14 @@ import type {
     CreateStudentRequest,
     EnrollmentStatus,
 } from '../../../types/student'
+import { studentService } from '../../../services/studentService'
 
 function Students() {
+
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
+    const [success, setSuccess] = useState('')
+
     const [form, setForm] = useState<CreateStudentRequest>({
         login: '',
         password: '',
@@ -43,6 +49,51 @@ function Students() {
         ['ACTIVE', 'SUSPENDED', 'CLOSED'].includes(
             form.enrollmentStatus
         )
+
+    async function handleSubmit() {
+        if (!isFormValid || loading) return
+
+        setLoading(true)
+        setError('')
+        setSuccess('')
+
+        try {
+            await studentService.createStudent({
+                ...form,
+                login: form.login.trim(),
+                name: form.name.trim(),
+                registrationNumber: form.registrationNumber.trim(),
+                cpf: form.cpf.trim(),
+                course: form.course.trim(),
+                classGroup: form.classGroup.trim(),
+                shift: form.shift.trim(),
+                qrCode: form.qrCode?.trim() || null,
+            })
+
+            setSuccess('Aluno cadastrado com sucesso!')
+
+            setForm({
+                login: '',
+                password: '',
+                registrationNumber: '',
+                name: '',
+                cpf: '',
+                course: '',
+                classGroup: '',
+                shift: '',
+                enrollmentStatus: 'ACTIVE',
+                qrCode: '',
+            })
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : 'Não foi possível cadastrar o aluno.'
+            )
+        } finally {
+            setLoading(false)
+        }
+    }
     return (
         <div className="space-y-4">
             <div>
@@ -190,8 +241,30 @@ function Students() {
                 </div>
             </Card>
 
-            <Button className="w-full" disabled={!isFormValid}>
-                Cadastrar aluno
+            {error && (
+                <p
+                    role="alert"
+                    className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                >
+                    {error}
+                </p>
+            )}
+
+            {success && (
+                <p
+                    role="status"
+                    className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700"
+                >
+                    {success}
+                </p>
+            )}
+
+            <Button
+                className="w-full"
+                disabled={!isFormValid || loading}
+                onClick={handleSubmit}
+            >
+                {loading ? 'Cadastrando...' : 'Cadastrar aluno'}
             </Button>
         </div>
     )
