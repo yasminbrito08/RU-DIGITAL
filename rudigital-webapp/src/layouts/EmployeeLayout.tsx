@@ -15,12 +15,9 @@ function EmployeeLayout() {
   async function handleLogout() {
     try {
       setLoggingOut(true)
-
       await logout()
 
-      navigate('/funcionario/login', {
-        replace: true,
-      })
+      window.location.replace('/')
     } catch (error) {
       console.error('Erro ao encerrar a sessão:', error)
 

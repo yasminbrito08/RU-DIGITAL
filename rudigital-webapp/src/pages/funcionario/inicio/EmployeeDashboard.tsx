@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import Card from '../../../components/ui/Card'
+import { getMealSummary } from '../../../mocks/mealService'
 
 const quickActions = [
   {
@@ -45,9 +46,7 @@ const quickActions = [
 ]
 
 function EmployeeDashboard() {
-  // Valores temporários até a integração dos dados.
-  const predictedMeals = 0
-  const completedMeals = 0
+  const { predictedMeals, completedMeals } = getMealSummary()
 
   const currentDate = new Date().toLocaleDateString('pt-BR', {
     weekday: 'long',
@@ -131,7 +130,7 @@ function EmployeeDashboard() {
         </div>
 
         <p className="text-xs text-app-muted">
-          Indicadores demonstrativos — integração pendente.
+          Indicadores calculados com dados simulados.
         </p>
       </section>
 
